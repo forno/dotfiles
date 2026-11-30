@@ -5,6 +5,7 @@
 [tag]
 	forceSignAnnotated = true
 	sort = version:refname
+	gpgSign = true
 [init]
 	defaultBranch = main
 [diff]

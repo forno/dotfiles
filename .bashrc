@@ -161,3 +161,5 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 export PATH="/home/forno/.config/herd-lite/bin:$PATH"
 export PHP_INI_SCAN_DIR="/home/forno/.config/herd-lite/bin:$PHP_INI_SCAN_DIR"
+
+. "$HOME/.local/share/../bin/env"
