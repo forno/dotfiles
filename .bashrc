@@ -111,7 +111,9 @@ if ! shopt -oq posix; then
     . /etc/bash_completion
   fi
 fi
-. "$HOME/.cargo/env"
+if [ -f "$HOME/.cargo/env" ] && [ -r "$HOME/.cargo/env" ]; then
+    . "$HOME/.cargo/env"
+fi
 
 # colored GCC warnings and errors
 export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
@@ -148,9 +150,13 @@ esac
 [ -f "/home/forno/.ghcup/env" ] && source "/home/forno/.ghcup/env" # ghcup-env
 
 export PYENV_ROOT="${HOME}/.pyenv"
-export PATH="${PYENV_ROOT}/bin:${PATH}"
-eval "$(pyenv init --path)"
-eval "$(pyenv init -)"
+if [ -x "${PYENV_ROOT}/bin/pyenv" ]; then
+    export PATH="${PYENV_ROOT}/bin:${PATH}"
+fi
+if command -v pyenv >/dev/null 2>&1; then
+    eval "$(pyenv init --path)"
+    eval "$(pyenv init -)"
+fi
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
@@ -162,4 +168,6 @@ export NVM_DIR="$HOME/.nvm"
 export PATH="/home/forno/.config/herd-lite/bin:$PATH"
 export PHP_INI_SCAN_DIR="/home/forno/.config/herd-lite/bin:$PHP_INI_SCAN_DIR"
 
-. "$HOME/.local/share/../bin/env"
+if [ -f "$HOME/.local/bin/env" ] && [ -r "$HOME/.local/bin/env" ]; then
+    . "$HOME/.local/bin/env"
+fi
