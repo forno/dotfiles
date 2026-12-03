@@ -1,3 +1,6 @@
+# rsync
+alias rsync='rsync -e ssh.exe'
+
 # AWS
 alias mssh='docker run --rm -it -v aws:/root/.aws forno/ec2instanceconnectcli'
 alias amplify='npx @aws-amplify/cli'
